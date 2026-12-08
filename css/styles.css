@@ -1,0 +1,571 @@
+/* ==========================================================================
+   ENELDO Mercado Natural Tandil · Landing "Recorrido por el mercado"
+   Mobile-first. Tokens from Brand.txt. One page theme (dark café).
+   Layout without .motion = static, readable stack (no-JS + reduced motion).
+   ========================================================================== */
+
+/* Montserrat autoalojada (OFL, subset latin variable) */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: url("../assets/fonts/montserrat-latin.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: italic; font-weight: 500 700; font-display: swap;
+  src: url("../assets/fonts/montserrat-italic-latin.woff2") format("woff2"); }
+/* Fallback con métricas de Montserrat: el titular no cambia de cortes de línea al cargar la fuente (CLS). */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 113%;
+  ascent-override: 85%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+/* Los íconos se cargan sin bloquear: reservamos su lugar para que nada se corra. */
+i.ph { display: inline-block; width: 1em; min-width: 1em; }
+
+:root {
+  /* Paleta oficial (Brand.txt) */
+  --eneldo-lima: #BDC03D;
+  --eneldo-oliva: #616141;
+  --eneldo-cafe: #2B221D;
+  --eneldo-cafe-titulos: #2A2018;
+  --eneldo-naranja: #D86027;
+  --eneldo-madera: #BC9169;
+  --eneldo-madera-oscura: #A08060;
+  --eneldo-marron: #665244;
+  --eneldo-arena: #A29F7A;
+  --eneldo-crema: #ECE8DD;
+  --eneldo-crema-claro: #F7F3ED;
+  --eneldo-gris-claro: #F1F1F1;
+  --eneldo-link: #AA9E52;
+  --eneldo-link-hover: #8C823B;
+
+  /* Derivados de superficie (misma familia café) */
+  --surface: var(--eneldo-cafe);
+  --surface-2: #362B25;
+  --line: rgba(236, 232, 221, 0.14);
+
+  --font-title: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-btn: 8px;   /* botones e inputs (brand) */
+  --radius-card: 16px; /* fotos y tiles */
+  --radius-pill: 999px;
+
+  --container: 1290px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section-y: clamp(5rem, 14vw, 10rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* z-index scale */
+  --z-scene: 1;
+  --z-copy: 2;
+  --z-nav: 30;
+  --z-skip: 50;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: var(--surface);
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--eneldo-crema);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+a { color: inherit; }
+::selection { background: var(--eneldo-naranja); color: #fff; }
+
+:focus-visible {
+  outline: 3px solid var(--eneldo-lima);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem; top: -4rem;
+  z-index: var(--z-skip);
+  background: var(--eneldo-lima);
+  color: var(--eneldo-cafe);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-title);
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-out);
+}
+.skip:focus { top: calc(env(safe-area-inset-top) + 1rem); }
+
+.wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Tipografía ---------- */
+
+.display,
+.h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--eneldo-crema-claro);
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(2.15rem, 7.4vw, 4.4rem);
+  line-height: 1.08;
+}
+.display--sm { font-size: clamp(2rem, 6vw, 3.6rem); }
+
+.h2 {
+  font-size: clamp(1.85rem, 5.4vw, 3.25rem);
+  line-height: 1.12;
+}
+
+/* Recurso de marca: 1-2 palabras en itálica y color. Reserva para descendentes. */
+.display em,
+.h2 em,
+.manifesto em,
+.footer__claim em,
+.marquee em {
+  font-style: italic;
+  font-weight: 700;
+  padding-bottom: 0.06em;
+}
+.hl-naranja { color: var(--eneldo-naranja); }
+.hl-lima { color: var(--eneldo-lima); }
+
+.lead {
+  font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 34ch;
+  margin: 1rem 0 0;
+  color: var(--eneldo-crema);
+}
+
+.body {
+  max-width: 46ch;
+  margin: 1.1rem 0 0;
+  color: var(--eneldo-crema);
+}
+
+/* Nombre de la parada: orientación del recorrido, no decoración. */
+.stop-name {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--eneldo-arena);
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- Botones y links ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  padding: 5px 20px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+}
+.btn .ph { font-size: 1.25em; }
+.btn:active { transform: scale(0.98); }
+
+/* Lima + café: contraste 7.9:1 (blanco sobre lima no llega a 4.5:1). */
+.btn--primary { background: var(--eneldo-lima); color: var(--eneldo-cafe); }
+.btn--primary:hover { background: var(--eneldo-oliva); color: var(--eneldo-crema-claro); }
+
+.btn--ghost {
+  background: rgba(43, 34, 29, 0.45);
+  color: var(--eneldo-crema-claro);
+  border-color: rgba(236, 232, 221, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn--ghost:hover { border-color: var(--eneldo-lima); color: var(--eneldo-lima); }
+
+.btn--sm { min-height: 44px; padding: 4px 14px; font-size: 14px; }
+.btn--lg { min-height: 58px; padding: 6px 28px; font-size: 17px; margin-top: 1.75rem; }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--eneldo-lima);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease-out);
+}
+.link-arrow:hover { border-color: currentColor; }
+.granel__copy .link-arrow { margin-top: 1.25rem; }
+
+/* ---------- Navegación ---------- */
+
+.nav {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 10px;
+  right: 10px;
+  z-index: var(--z-nav);
+  pointer-events: none;
+}
+.nav__pill {
+  pointer-events: auto;
+  position: relative;
+  max-width: 1100px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 6px 6px 6px 16px;
+  min-height: 56px;
+  border-radius: var(--radius-pill);
+  background: rgba(43, 34, 29, 0.78);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 30px -12px rgba(20, 14, 10, 0.6);
+  overflow: hidden;
+}
+.nav__logo { display: block; }
+.nav__logo img { height: 30px; width: auto; }
+.nav__stop {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--eneldo-arena);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.nav .btn--sm { border-radius: var(--radius-pill); }
+.nav__progress {
+  position: absolute;
+  left: 20px; right: 20px; bottom: 0;
+  height: 2px;
+  background: rgba(236, 232, 221, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.nav__progress span {
+  display: block;
+  height: 100%;
+  background: var(--eneldo-lima);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 380px) {
+  .nav__pill { padding-left: 12px; gap: 0.5rem; }
+  .nav .btn--sm { padding-inline: 12px; font-size: 13px; }
+}
+
+/* ---------- Paradas 1 y 2: intro ---------- */
+
+.scene { position: relative; min-height: 100svh; display: flex; align-items: flex-end; }
+
+.scene__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--eneldo-marron); /* fallback si la foto no carga */
+}
+.scene__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(43, 34, 29, 0.55) 0%, rgba(43, 34, 29, 0) 26%),
+    linear-gradient(0deg, rgba(43, 34, 29, 0.94) 0%, rgba(43, 34, 29, 0.62) 38%, rgba(43, 34, 29, 0) 66%);
+  pointer-events: none;
+}
+
+.scene__copy {
+  position: relative;
+  z-index: var(--z-copy);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 7rem var(--gutter) calc(env(safe-area-inset-bottom) + clamp(2.5rem, 8vh, 5rem));
+}
+@media (min-width: 900px) { .scene__copy--hero .display { max-width: 15ch; } }
+.scene__copy--adentro .h2 { max-width: 16ch; }
+
+.intro__img--vereda { object-position: 42% 50%; }
+.intro__img--adentro { object-position: 30% 50%; }
+
+/* Con motion: la escena queda fija y la cámara "entra" por la vidriera. */
+.motion .intro { height: 340svh; }
+.motion .intro__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.motion .scene { position: absolute; inset: 0; min-height: 0; }
+.motion .scene--adentro { z-index: var(--z-scene); }
+.motion .intro__img { will-change: transform; }
+
+/* ---------- Parada 3: granel ---------- */
+
+.granel { padding-block: var(--section-y); }
+.granel__grid { display: grid; gap: 2.5rem; align-items: center; }
+
+.granel__media {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 7 / 4;
+  background: var(--eneldo-marron);
+}
+.granel__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.pill-img {
+  display: inline-block;
+  width: 2.3em;
+  height: 0.95em;
+  border-radius: var(--radius-pill);
+  vertical-align: -0.08em;
+  background: var(--eneldo-marron) url("../assets/img/granel-pill.webp") center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(236, 232, 221, 0.18);
+}
+
+@media (min-width: 900px) {
+  .granel__grid { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 6vw, 6rem); }
+  .granel__media { aspect-ratio: 4 / 5; }
+}
+
+/* ---------- Parada 4: rubros ---------- */
+
+.rubros { padding-bottom: var(--section-y); background: var(--surface-2); }
+
+.rubros__band {
+  position: relative;
+  height: clamp(220px, 44svh, 460px);
+  overflow: hidden;
+  background: var(--eneldo-marron);
+}
+.rubros__band img { width: 100%; height: 130%; object-fit: cover; object-position: 50% 40%; }
+.rubros__band::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, var(--surface-2) 0%, rgba(54, 43, 37, 0) 55%);
+}
+
+.rubros__head { position: relative; margin-top: clamp(-5rem, -8vw, -3rem); }
+
+.rubros__grid {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 900px) {
+  .rubros__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 150px;
+  height: 100%;
+  padding: 1.1rem 1.1rem 1rem;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-out), filter 0.25s var(--ease-out);
+}
+.tile .ph:first-child { font-size: 1.9rem; }
+.tile__name {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+  line-height: 1.2;
+}
+.tile__go {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 14px;
+}
+.tile:hover { transform: translateY(-4px); filter: brightness(1.08); }
+.tile:active { transform: scale(0.98); }
+
+@media (min-width: 900px) { .tile { min-height: 190px; padding: 1.4rem; } }
+
+/* Contraste verificado: crema sobre oliva 5.2:1, sobre marrón 6.0:1; café sobre lima 7.9:1 y sobre madera 5.7:1. */
+.tile--oliva  { background: var(--eneldo-oliva);  color: var(--eneldo-crema-claro); }
+.tile--marron { background: var(--eneldo-marron); color: var(--eneldo-crema-claro); }
+.tile--lima   { background: var(--eneldo-lima);   color: var(--eneldo-cafe); }
+.tile--madera { background: var(--eneldo-madera); color: var(--eneldo-cafe); }
+.tile--cafe   { background: var(--surface); color: var(--eneldo-crema-claro); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---------- Parada 5: comunidad ---------- */
+
+.comunidad { position: relative; background: var(--surface); }
+.comunidad__pin {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.comunidad__media { position: absolute; inset: 0; background: var(--eneldo-marron); }
+.comunidad__media img { width: 100%; height: 100%; object-fit: cover; }
+.comunidad__media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(43, 34, 29, 0.8);
+}
+.comunidad__copy { position: relative; z-index: var(--z-copy); padding-block: 8rem; }
+.comunidad__sello {
+  width: clamp(88px, 18vw, 132px);
+  height: auto;
+  border-radius: 50%;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 30px -10px rgba(20, 14, 10, 0.7);
+}
+.manifesto {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 4.8vw, 3.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+  margin: 0;
+  color: var(--eneldo-crema-claro);
+}
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 1.1rem;
+  background: var(--surface);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+  color: var(--eneldo-crema);
+  white-space: nowrap;
+}
+.marquee__track .ph { color: var(--eneldo-lima); font-size: 1.1em; }
+.marquee em { color: var(--eneldo-madera); } /* naranja sobre café da 4.16:1; madera pasa AA */
+.motion .marquee__track { animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Parada 6: caja ---------- */
+
+.caja { padding-block: var(--section-y); }
+.caja__grid { display: grid; gap: 2.5rem; align-items: center; }
+.caja__media {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--eneldo-marron);
+}
+.caja__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+
+@media (min-width: 900px) {
+  .caja__grid { grid-template-columns: 0.9fr 1.1fr; gap: clamp(3rem, 6vw, 6rem); }
+  .caja__media { aspect-ratio: 4 / 5; }
+}
+
+.info { margin: 2.5rem 0 0; display: grid; gap: 1.25rem; }
+.info__row { display: grid; gap: 0.2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.info dt {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--eneldo-arena);
+}
+.info dt .ph { font-size: 1.15rem; color: var(--eneldo-lima); }
+.info dd { margin: 0; font-size: 1.05rem; color: var(--eneldo-crema-claro); }
+
+@media (min-width: 600px) {
+  .info { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 0 calc(env(safe-area-inset-bottom) + 3rem);
+}
+.footer__grid { display: grid; gap: 1.25rem; }
+.footer__logo { width: 120px; height: auto; }
+.footer__claim {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--eneldo-crema-claro);
+}
+.footer__credits { margin: 0; max-width: 70ch; font-size: 14px; color: var(--eneldo-arena); }
+.footer__credits a { color: var(--eneldo-crema); }
+.footer__credits a:hover { color: var(--eneldo-lima); }
+
+/* ---------- Reduced motion: todo estático ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .marquee__track { flex-wrap: wrap; width: auto; white-space: normal; justify-content: center; padding-inline: var(--gutter); }
+}

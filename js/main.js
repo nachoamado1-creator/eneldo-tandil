@@ -1,0 +1,216 @@
+/* ENELDO Mercado Natural Tandil · recorrido por scroll
+   - Todo el contenido es visible sin JS (y sin .motion).
+   - Con GSAP + ScrollTrigger y sin prefers-reduced-motion: el scroll mueve la cámara.
+   - El nombre de la parada y la barra de progreso funcionan siempre que haya GSAP;
+     sin GSAP, el nombre se actualiza con IntersectionObserver. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var gsap = window.gsap;
+  var ST = window.ScrollTrigger;
+  var label = document.querySelector('[data-stop-label]');
+  var progressBar = document.querySelector('[data-progress]');
+  var currentStop = '';
+
+  function setStop(name) {
+    if (!label || !name || name === currentStop) return;
+    currentStop = name;
+    label.textContent = name;
+  }
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  /* ---------- Sin GSAP: layout estático + nombre de parada con IO ---------- */
+  if (!gsap || !ST) {
+    root.classList.remove('motion');
+    if (progressBar) progressBar.parentNode.style.display = 'none';
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setStop(e.target.getAttribute('data-stop')); });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      $$('[data-stop]').forEach(function (el) { io.observe(el); });
+    }
+    return;
+  }
+
+  gsap.registerPlugin(ST);
+  ST.config({ ignoreMobileResize: true }); // la barra de URL del celular no recalcula ni produce saltos
+
+  var hasMotion = root.classList.contains('motion');
+
+  /* ---------- Barra de progreso del recorrido ---------- */
+  if (progressBar) {
+    ST.create({
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      refreshPriority: -2,
+      onUpdate: function (self) { gsap.set(progressBar, { scaleX: self.progress }); }
+    });
+  }
+
+  /* ---------- Nombre de la parada actual ---------- */
+  $$('[data-stop]').forEach(function (el) {
+    // En modo motion la vereda y la entrada comparten escenario: las maneja el timeline de la intro.
+    if (hasMotion && el.closest('.intro')) return;
+    ST.create({
+      trigger: el,
+      start: 'top center',
+      end: 'bottom center',
+      refreshPriority: -1, // se calcula después de los pins (comunidad) para no desfasarse
+      onToggle: function (self) { if (self.isActive) setStop(el.getAttribute('data-stop')); }
+    });
+  });
+  if (!hasMotion) return; // reduced motion: sin animaciones
+
+  /* ======================================================================
+     Paradas 1 y 2: la cámara entra por la puerta de la fachada
+     ====================================================================== */
+  var intro = $('.intro');
+  var vImg = $('.intro__img--vereda');
+  var aScene = $('.scene--adentro');
+  var aImg = $('.intro__img--adentro');
+  var heroCopy = $('.scene__copy--hero');
+  var aCopy = $('.scene__copy--adentro');
+
+  // Punto de la puerta en la foto de la fachada (fracción del ancho/alto de la imagen).
+  var DOOR = { x: 0.66, y: 0.68 };
+  var OBJ_POS_X = 0.42; // igual que object-position en CSS
+
+  // Convierte el punto de la imagen (object-fit: cover) a % de la caja visible.
+  function doorPoint() {
+    var r = vImg.getBoundingClientRect();
+    var w = vImg.offsetWidth || r.width;
+    var h = vImg.offsetHeight || r.height;
+    var iw = vImg.naturalWidth || 1400;
+    var ih = vImg.naturalHeight || 2100;
+    var s = Math.max(w / iw, h / ih);
+    var dw = iw * s, dh = ih * s;
+    var x = (w - dw) * OBJ_POS_X + DOOR.x * dw;
+    var y = (h - dh) * 0.5 + DOOR.y * dh;
+    return { x: (x / w) * 100, y: (y / h) * 100 };
+  }
+  function origin() { var p = doorPoint(); return p.x.toFixed(2) + '% ' + p.y.toFixed(2) + '%'; }
+  function circle(rad) { var p = doorPoint(); return 'circle(' + rad + '% at ' + p.x.toFixed(2) + '% ' + p.y.toFixed(2) + '%)'; }
+
+  var introTl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: intro,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: function (self) { setStop(self.progress < 0.5 ? 'La vereda' : 'Adentro'); },
+      onLeaveBack: function () { setStop('La vereda'); }
+    }
+  });
+
+  introTl
+    .to(heroCopy, { autoAlpha: 0, y: -40, duration: 0.16, ease: 'power1.in' }, 0)
+    .fromTo(vImg,
+      { scale: 1, transformOrigin: origin },
+      { scale: 3.6, transformOrigin: origin, duration: 0.62, ease: 'power2.in' }, 0)
+    .fromTo(aScene,
+      { clipPath: function () { return circle(0); } },
+      { clipPath: function () { return circle(150); }, duration: 0.36, ease: 'power2.inOut' }, 0.32)
+    .fromTo(aImg, { scale: 1.3 }, { scale: 1, duration: 0.5, ease: 'power2.out' }, 0.32)
+    .fromTo(aCopy, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power2.out' }, 0.66)
+    .to({}, { duration: 0.18 }); // pausa: dejar leer "Adentro" antes de seguir
+
+  // "Entrá al mercado": el ancla está dentro del escenario fijo, así que scrolleamos al tramo correcto.
+  $$('a[href="#adentro"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var st = introTl.scrollTrigger;
+      window.scrollTo({ top: st.start + (st.end - st.start) * 0.86, behavior: 'smooth' });
+    });
+  });
+
+  /* ======================================================================
+     Parada 3: granel. La foto se acerca mientras entra; el texto aparece.
+     ====================================================================== */
+  gsap.fromTo('[data-zoom]', { scale: 1.22 }, {
+    scale: 1,
+    ease: 'none',
+    scrollTrigger: { trigger: '.granel__media', start: 'top bottom', end: 'center center', scrub: true }
+  });
+  gsap.from('.granel__copy > *', {
+    y: 32, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out',
+    scrollTrigger: { trigger: '.granel__copy', start: 'top 82%', toggleActions: 'play none none reverse' }
+  });
+
+  /* ======================================================================
+     Parada 4: rubros. Parallax en la banda y los rubros entran escalonados.
+     ====================================================================== */
+  gsap.fromTo('[data-parallax]', { yPercent: -18 }, {
+    yPercent: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: '.rubros__band', start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+  gsap.set('.tile', { autoAlpha: 0, y: 36 });
+  ST.batch('.tile', {
+    start: 'top 92%',
+    onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, ease: 'power3.out', overwrite: true }); },
+    onLeaveBack: function (b) { gsap.to(b, { autoAlpha: 0, y: 36, duration: 0.3, overwrite: true }); }
+  });
+
+  /* ======================================================================
+     Parada 5: comunidad. Se fija la escena y el texto se "enciende" palabra por palabra.
+     ====================================================================== */
+  var manifesto = $('[data-reveal-words]');
+  if (manifesto) {
+    splitWords(manifesto);
+    var words = $$('.w', manifesto);
+    var comTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.comunidad__pin', start: 'top top', end: '+=130%', pin: true, scrub: 0.5 }
+    });
+    comTl.fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: 0.05, duration: 0.3 }, 0);
+    var total = comTl.duration();
+    comTl
+      .fromTo('[data-spin]', { rotate: -40 }, { rotate: 160, duration: total }, 0)
+      .fromTo('.comunidad__media img', { scale: 1.12 }, { scale: 1, duration: total }, 0);
+  }
+
+  /* ======================================================================
+     Parada 6: caja. La foto se abre como una puerta de mostrador.
+     ====================================================================== */
+  gsap.fromTo('.caja__media',
+    { clipPath: 'inset(14% 12% 14% 12% round 16px)' },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 16px)',
+      ease: 'none',
+      scrollTrigger: { trigger: '.caja__media', start: 'top 90%', end: 'center 55%', scrub: true }
+    });
+  gsap.fromTo('[data-unveil]', { scale: 1.18 }, {
+    scale: 1,
+    ease: 'none',
+    scrollTrigger: { trigger: '.caja__media', start: 'top bottom', end: 'bottom 60%', scrub: true }
+  });
+
+  // Recalcular posiciones cuando terminan de cargar las imágenes (evita saltos en recargas a mitad de página).
+  window.addEventListener('load', function () { ST.refresh(); });
+
+  /* Divide el texto en palabras conservando <em>. */
+  function splitWords(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span');
+          s.className = 'w';
+          s.textContent = part;
+          frag.appendChild(s);
+        });
+        el.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        splitWords(node);
+      }
+    });
+  }
+})();
