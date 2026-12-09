@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"></noscript>
   <link rel="preload" as="image" href="assets/img/vereda-800.webp" imagesrcset="assets/img/vereda-800.webp 800w, assets/img/vereda-1400.webp 1400w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <script>
     /* Motion only when the visitor has not asked for reduced motion. main.js removes it if GSAP fails to load. */
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -42,11 +42,11 @@
     </a>
     <div class="nav__tour">
       <button class="nav__stop" type="button" aria-expanded="false" aria-controls="recorrido">
-        <span class="sr-only">Estás en: </span><span class="nav__stop-name" data-stop-label aria-live="polite">La vereda</span><span class="nav__stop-num" aria-hidden="true"><span data-stop-num>1</span>/6</span>
+        <span class="sr-only">Estás en: </span><span class="nav__stop-name" data-stop-label aria-live="polite">La vereda</span><span class="nav__stop-num" aria-hidden="true"><span data-stop-num>1</span>/9</span>
         <i class="ph ph-caret-down" aria-hidden="true"></i>
       </button>
     </div>
-    <a class="btn btn--primary btn--sm" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">
+    <a class="btn btn--primary btn--sm" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido%20para%20retirar." target="_blank" rel="noopener">
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>Pedí por WhatsApp</span>
     </a>
     <span class="nav__progress" aria-hidden="true"><span data-progress></span></span>
@@ -55,9 +55,12 @@
     <li><a href="#vereda" data-go="vereda"><span>1</span>La vereda</a></li>
     <li><a href="#adentro" data-go="adentro"><span>2</span>Adentro</a></li>
     <li><a href="#granel" data-go="granel"><span>3</span>El granel</a></li>
-    <li><a href="#rubros" data-go="rubros"><span>4</span>Los rubros</a></li>
-    <li><a href="#comunidad" data-go="comunidad"><span>5</span>La comunidad</a></li>
-    <li><a href="#caja" data-go="caja"><span>6</span>La caja</a></li>
+    <li><a href="#gondola" data-go="gondola"><span>4</span>La góndola</a></li>
+    <li><a href="#rubros" data-go="rubros"><span>5</span>Los rubros</a></li>
+    <li><a href="#como-comprar" data-go="como-comprar"><span>6</span>Cómo comprar</a></li>
+    <li><a href="#comunidad" data-go="comunidad"><span>7</span>La comunidad</a></li>
+    <li><a href="#preguntas" data-go="preguntas"><span>8</span>Preguntas</a></li>
+    <li><a href="#caja" data-go="caja"><span>9</span>La caja</a></li>
   </ol>
 </header>
 
@@ -72,9 +75,9 @@
         </div>
         <div class="scene__copy scene__copy--hero">
           <h1 class="display hero-title"><span class="wd" style="--i:0">Tu</span> <em class="wd hl-naranja" style="--i:1">bienestar</em> <span class="wd" style="--i:2">empieza</span> <span class="wd" style="--i:3">en</span> <span class="wd" style="--i:4">lo</span> <span class="wd" style="--i:5">que</span> <em class="wd hl-lima" style="--i:6">elegís</em><span class="wd" style="--i:6">.</span></h1>
-          <p class="lead rise" style="--d:520ms">Un mercado natural en el centro de Tandil. Pasá, recorré y llevate lo que te gusta.</p>
+          <p class="lead rise" style="--d:520ms">Un mercado natural en el centro de Tandil. Pedí por WhatsApp y retirá sin hacer fila.</p>
           <div class="cta-row rise" style="--d:640ms">
-            <a class="btn btn--primary" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp</a>
+            <a class="btn btn--primary" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido%20para%20retirar." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp</a>
             <a class="btn btn--ghost" href="#adentro" data-go="adentro">Entrá al mercado<i class="ph ph-arrow-down btn__nudge" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -101,14 +104,64 @@
       </figure>
       <div class="granel__copy">
         <p class="stop-name">El granel</p>
-        <h2 class="h2">Llevá <em class="hl-naranja">lo justo</em>, <span class="pill-img" role="img" aria-label="Frutos secos a granel"></span> ni un gramo de más.</h2>
+        <h2 class="h2">Llevá <em class="hl-naranja">lo justo</em>, ni un gramo de más.</h2>
         <p class="body">Semillas, frutos secos, harinas y especias para servirte a tu medida. Traé tu frasco o tu bolsa y sumate.</p>
         <a class="link-arrow" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20productos%20a%20granel." target="_blank" rel="noopener">Consultá qué hay hoy <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
 
-  <!-- Parada 4: los rubros -->
+  <!-- Parada 4: la góndola. Con motion la sección queda fija y la fila avanza en horizontal; sin motion es una fila con scroll-snap. -->
+  <section class="gondola" id="gondola" data-stop="La góndola" aria-labelledby="gondola-title">
+    <div class="gondola__pin">
+      <div class="wrap gondola__head">
+        <p class="stop-name">La góndola</p>
+        <h2 class="h2" id="gondola-title">Recorré los <em class="hl-lima">pasillos</em>.</h2>
+        <p class="body">Deslizá y consultá por lo que te guste. Te contamos qué hay hoy.</p>
+      </div>
+      <ul class="gondola__track" role="list" data-track tabindex="0" aria-label="Productos de la góndola">
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20especias." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-especias-800.webp" srcset="assets/img/gondola-especias-800.webp 800w, assets/img/gondola-especias-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Especias en frascos de vidrio sobre una mesa" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Especias</span><span class="g-card__note">Pimentón, cúrcuma, comino y hierbas secas.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20legumbres." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-legumbres-800.webp" srcset="assets/img/gondola-legumbres-800.webp 800w, assets/img/gondola-legumbres-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Porotos y legumbres secas de varios colores" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Legumbres</span><span class="g-card__note">Porotos, lentejas y garbanzos para la semana.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20t%C3%A9s%20e%20infusiones." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-tes-800.webp" srcset="assets/img/gondola-tes-800.webp 800w, assets/img/gondola-tes-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Frascos con hebras de té y flores secas" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Tés e infusiones</span><span class="g-card__note">Hebras sueltas, flores y yerbas para cada momento.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20harinas." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-harinas-800.webp" srcset="assets/img/gondola-harinas-800.webp 800w, assets/img/gondola-harinas-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Manos tamizando harina sobre un bol" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Harinas</span><span class="g-card__note">Integrales, de legumbres y opciones Sin TACC.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20semillas%20y%20cereales." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-semillas-800.webp" srcset="assets/img/gondola-semillas-800.webp 800w, assets/img/gondola-semillas-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Cuencos con semillas, cereales y legumbres a granel" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Semillas y cereales</span><span class="g-card__note">Chía, lino, avena, quinoa y mezclas para el desayuno.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+        <li class="g-card">
+          <a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20productos%20a%20granel." target="_blank" rel="noopener">
+            <span class="g-card__media"><img src="assets/img/gondola-frascos-800.webp" srcset="assets/img/gondola-frascos-800.webp 800w, assets/img/gondola-frascos-1400.webp 1400w" sizes="(min-width: 900px) 30vw, 78vw" width="1400" height="1750" alt="Estantes con frascos de vidrio llenos de semillas y granos" loading="lazy" decoding="async"></span>
+            <span class="g-card__body"><span class="g-card__name">Despensa a granel</span><span class="g-card__note">Todo para llenar tus frascos, a tu medida.</span><span class="g-card__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+          </a>
+        </li>
+      </ul>
+      <div class="wrap gondola__foot" aria-hidden="true"><span class="gondola__progress"><span data-gprogress></span></span></div>
+    </div>
+  </section>
+
+  <!-- Parada 5: los rubros -->
   <section class="rubros" id="rubros" data-stop="Los rubros">
     <div class="rubros__band" aria-hidden="true">
       <img data-parallax src="assets/img/rubros-800.webp" srcset="assets/img/rubros-800.webp 800w, assets/img/rubros-1400.webp 1400w" sizes="100vw" width="1400" height="2100" alt="" loading="lazy" decoding="async">
@@ -132,7 +185,27 @@
     </div>
   </section>
 
-  <!-- Parada 5: la comunidad -->
+  <!-- Parada 6: cómo comprar. La línea se dibuja con el scroll y cada paso se enciende al alcanzarlo. -->
+  <section class="pasos" id="como-comprar" data-stop="Cómo comprar" aria-labelledby="pasos-title">
+    <div class="wrap pasos__grid">
+      <div class="pasos__head">
+        <p class="stop-name">Cómo comprar</p>
+        <h2 class="h2" id="pasos-title">Pedí en un mensaje, <em class="hl-naranja">retirá sin fila</em>.</h2>
+        <p class="body">Te preparamos el pedido mientras seguís con tu día. Vos solo pasás a buscarlo.</p>
+      </div>
+      <div class="pasos__rail" data-steps>
+        <span class="pasos__line" aria-hidden="true"><span data-line></span></span>
+        <ol class="pasos__list" role="list">
+          <li class="paso"><span class="paso__num" aria-hidden="true"><i class="ph ph-hand-pointing"></i></span><div><h3 class="paso__title"><span class="sr-only">Paso 1: </span>Elegí</h3><p class="body">Recorré los rubros o marcá lo que buscás en el armador de pedido.</p></div></li>
+          <li class="paso"><span class="paso__num" aria-hidden="true"><i class="ph ph-chat-circle-text"></i></span><div><h3 class="paso__title"><span class="sr-only">Paso 2: </span>Escribinos</h3><p class="body">Mandanos el mensaje por WhatsApp. Te confirmamos qué hay y te avisamos cuando está listo.</p></div></li>
+          <li class="paso"><span class="paso__num" aria-hidden="true"><i class="ph ph-bag"></i></span><div><h3 class="paso__title"><span class="sr-only">Paso 3: </span>Retirá</h3><p class="body">Pasá por Av. Colón 935 y llevátelo sin hacer fila.</p></div></li>
+        </ol>
+        <a class="btn btn--primary pasos__cta" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido%20para%20retirar." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp<i class="ph ph-arrow-right btn__nudge" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 7: la comunidad -->
   <section class="comunidad" id="comunidad" data-stop="La comunidad">
     <div class="comunidad__pin">
       <div class="comunidad__media" aria-hidden="true">
@@ -158,7 +231,52 @@
     <p class="sr-only">Good Food is Good Mood. Más simple, más cerca, más Eneldo. Expandí lo natural. Viví saludable cada día.</p>
   </section>
 
-  <!-- Parada 6: la caja -->
+  <!-- Parada 8: preguntas -->
+  <section class="faq" id="preguntas" data-stop="Preguntas" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__head">
+        <p class="stop-name">Preguntas</p>
+        <h2 class="h2" id="faq-title">Lo que más nos <em class="hl-lima">preguntan</em>.</h2>
+        <p class="body">¿No está tu duda? Escribinos y te respondemos.</p>
+        <a class="link-arrow" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Tengo%20una%20consulta." target="_blank" rel="noopener">Hacé tu consulta <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary><span>¿Cómo hago un pedido?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__answer"><p>Escribinos por WhatsApp contándonos qué buscás, o usá el armador de pedido al final de la página. Te confirmamos qué hay y te avisamos cuando está listo para retirar.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Cuánto tarda en estar listo?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <!-- CONFIRMAR CON CLIENTE -->
+          <div class="faq__answer"><p>Depende de lo que pidas. Cuando nos escribís te decimos el tiempo y te avisamos por WhatsApp apenas está listo.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Hacen envíos?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <!-- CONFIRMAR CON CLIENTE -->
+          <div class="faq__answer"><p>La forma más rápida es retirar en el local, sin fila. Si necesitás envío, consultanos por WhatsApp y vemos cómo ayudarte.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Qué medios de pago aceptan?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <!-- CONFIRMAR CON CLIENTE -->
+          <div class="faq__answer"><p>Escribinos por WhatsApp y te contamos los medios de pago y las promos del momento.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Tienen productos Sin TACC?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__answer"><p>Sí, Sin TACC es uno de nuestros rubros. Escribinos y te contamos qué hay hoy.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Puedo llevar mi propio frasco para el granel?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__answer"><p>Sí. Traé tu frasco o tu bolsa y te servimos a tu medida, ni un gramo de más.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>¿Qué horario tienen?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__answer"><p>Lunes a sábado de 8:30 a 20:30, en Av. Colón 935.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parada 9: la caja -->
   <section class="caja" id="caja" data-stop="La caja">
     <div class="wrap caja__grid">
       <figure class="caja__media">
@@ -167,7 +285,7 @@
       <div class="caja__copy">
         <p class="stop-name">La caja</p>
         <h2 class="display">Hacé tu <em class="hl-naranja">pedido</em> por WhatsApp.</h2>
-        <p class="body">Marcá lo que buscás y te armamos el mensaje. Lo coordinamos por ahí, sin vueltas.</p>
+        <p class="body">Marcá lo que buscás y te armamos el mensaje. Te avisamos cuando está listo y lo retirás sin fila.</p>
 
         <fieldset class="pedido" data-pedido>
           <legend class="pedido__legend">¿Qué estás buscando?</legend>
@@ -181,10 +299,10 @@
             <label class="chip"><input type="checkbox" value="suplementos dietarios"><span>Suplementos</span></label>
             <label class="chip"><input type="checkbox" value="cosmética natural"><span>Cosmética</span></label>
           </div>
-          <p class="pedido__preview" aria-live="polite"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span data-preview>¡Hola Eneldo! Quiero hacer un pedido.</span></p>
+          <p class="pedido__preview" aria-live="polite"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span data-preview>¡Hola Eneldo! Quiero hacer un pedido para retirar.</span></p>
         </fieldset>
 
-        <a class="btn btn--primary btn--lg btn--wa" data-wa-build href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp<i class="ph ph-arrow-right btn__nudge" aria-hidden="true"></i></a>
+        <a class="btn btn--primary btn--lg btn--wa" data-wa-build href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido%20para%20retirar." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp<i class="ph ph-arrow-right btn__nudge" aria-hidden="true"></i></a>
 
         <dl class="info">
           <div class="info__row">
@@ -201,6 +319,15 @@
             <dd><a class="link-arrow" href="https://www.instagram.com/eneldotandil/" target="_blank" rel="noopener">@eneldotandil <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></dd>
           </div>
         </dl>
+
+        <figure class="mapa" data-mapa>
+          <a class="mapa__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Col%C3%B3n%20935%2C%20Tandil%2C%20Buenos%20Aires" target="_blank" rel="noopener" aria-label="Abrir Av. Colón 935, Tandil, en Google Maps">
+            <img src="assets/img/mapa-700.webp" srcset="assets/img/mapa-700.webp 700w, assets/img/mapa-1200.webp 1200w" sizes="(min-width: 900px) 36vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async">
+            <span class="mapa__pin" data-pin aria-hidden="true"><span></span></span>
+            <span class="mapa__label" aria-hidden="true">ENELDO, Av. Colón 935<i class="ph ph-arrow-up-right"></i></span>
+          </a>
+          <figcaption class="mapa__attr">Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -210,20 +337,17 @@
   <div class="wrap footer__grid">
     <img class="footer__logo" src="assets/brand/logo-blanco.webp" width="494" height="245" alt="ENELDO Mercado Natural" loading="lazy">
     <p class="footer__claim">Más simple, más cerca, más <em class="hl-lima">Eneldo</em>.</p>
-    <p class="footer__credits">Fotos de stock en Unsplash:
-      <a href="https://unsplash.com/@johanmouchet?utm_source=eneldo_prototipo&amp;utm_medium=referral" target="_blank" rel="noopener">Johan Mouchet</a>,
-      <a href="https://unsplash.com/@marcospradobr?utm_source=eneldo_prototipo&amp;utm_medium=referral" target="_blank" rel="noopener">Marcos Paulo Prado</a>,
-      <a href="https://unsplash.com/@raspopovamarisha?utm_source=eneldo_prototipo&amp;utm_medium=referral" target="_blank" rel="noopener">Raspopova Marina</a>,
-      <a href="https://unsplash.com/@itsseyed?utm_source=eneldo_prototipo&amp;utm_medium=referral" target="_blank" rel="noopener">Seyed Amir Mohammad Tabatabaee</a> y
-      <a href="https://unsplash.com/@antonioprado?utm_source=eneldo_prototipo&amp;utm_medium=referral" target="_blank" rel="noopener">Antonio Prado</a>.
-      Fachada: archivo de ENELDO.
-    </p>
+    <ul class="footer__links" role="list">
+      <li><a href="https://www.instagram.com/eneldotandil/" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li>
+      <li><a href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido%20para%20retirar." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Col%C3%B3n%20935%2C%20Tandil%2C%20Buenos%20Aires" target="_blank" rel="noopener"><i class="ph ph-map-pin" aria-hidden="true"></i>Cómo llegar</a></li>
+    </ul>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/main.js?v=4" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>

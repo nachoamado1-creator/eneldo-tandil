@@ -12,7 +12,7 @@
   var label = document.querySelector('[data-stop-label]');
   var progressBar = document.querySelector('[data-progress]');
   var stopNum = document.querySelector('[data-stop-num]');
-  var STOPS = ['La vereda', 'Adentro', 'El granel', 'Los rubros', 'La comunidad', 'La caja'];
+  var STOPS = ['La vereda', 'Adentro', 'El granel', 'La góndola', 'Los rubros', 'Cómo comprar', 'La comunidad', 'Preguntas', 'La caja'];
   var currentStop = '';
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -59,7 +59,7 @@
     var WA = 'https://wa.me/5492494515051?text=';
     pedido.addEventListener('change', function () {
       var picks = $$('input:checked', pedido).map(function (i) { return i.value; });
-      var msg = '¡Hola Eneldo! Quiero hacer un pedido.';
+      var msg = '¡Hola Eneldo! Quiero hacer un pedido para retirar.';
       if (picks.length) {
         var list = picks.length > 1 ? picks.slice(0, -1).join(', ') + ' y ' + picks[picks.length - 1] : picks[0];
         msg += ' Me interesa: ' + list + '.';
@@ -127,6 +127,25 @@
       onToggle: function (self) { if (self.isActive) setStop(el.getAttribute('data-stop')); }
     });
   });
+
+  /* ---------- Cómo comprar: la línea une el primer y el último paso (también en reduced motion, estática) ---------- */
+  var rail = $('[data-steps]');
+  var line = rail && $('.pasos__line', rail);
+  var nums = rail ? $$('.paso__num', rail) : [];
+  function measureLine() {
+    if (!line || nums.length < 2) return;
+    var r = rail.getBoundingClientRect();
+    var a = nums[0].getBoundingClientRect();
+    var b = nums[nums.length - 1].getBoundingClientRect();
+    line.style.top = (a.top + a.height / 2 - r.top) + 'px';
+    line.style.height = (b.top + b.height / 2 - (a.top + a.height / 2)) + 'px';
+  }
+  if (line) {
+    rail.classList.add('has-steps');
+    measureLine();
+    ST.addEventListener('refreshInit', measureLine);
+  }
+
   if (!hasMotion) return; // reduced motion: sin animaciones
 
   /* ======================================================================
@@ -213,7 +232,53 @@
   });
 
   /* ======================================================================
-     Parada 4: rubros. Parallax en la banda y los rubros entran escalonados.
+     Parada 4: góndola. La sección queda fija y el scroll vertical recorre el pasillo en horizontal.
+     Si todas las tarjetas entran en pantalla (monitores muy anchos) no se fija: no hay nada que recorrer.
+     ====================================================================== */
+  var gSec = $('.gondola');
+  var track = $('[data-track]');
+  var gBar = $('[data-gprogress]');
+  function gDist() { return Math.max(0, track.scrollWidth - document.documentElement.clientWidth); }
+  if (gSec && track) {
+    gSec.classList.add('is-pinned');
+    if (gDist() > 40) {
+      track.removeAttribute('tabindex'); // ya no es una fila con scroll propio
+      var gTween = gsap.to(track, {
+        x: function () { return -gDist(); },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.gondola__pin',
+          start: 'top top',
+          end: function () { return '+=' + gDist(); },
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate: function (self) { if (gBar) gsap.set(gBar, { scaleX: self.progress }); }
+        }
+      });
+      // Teclado: al tabular a una tarjeta fuera de pantalla, el scroll la trae a la vista.
+      track.addEventListener('focusin', function (e) {
+        var li = e.target.closest('.g-card');
+        var st = gTween.scrollTrigger;
+        if (!li || !st) return;
+        var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        var p = Math.min(1, Math.max(0, (li.offsetLeft - pad) / gDist()));
+        var y = st.start + p * (st.end - st.start);
+        if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+      });
+      // Las tarjetas llegan a la góndola escalonadas, una sola vez.
+      gsap.from('.g-card', {
+        y: 48, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out',
+        scrollTrigger: { trigger: gSec, start: 'top 75%', once: true }
+      });
+    } else {
+      gSec.classList.remove('is-pinned');
+    }
+  }
+
+  /* ======================================================================
+     Parada 5: rubros. Parallax en la banda y los rubros entran escalonados.
      ====================================================================== */
   gsap.fromTo('[data-parallax]', { yPercent: -18 }, {
     yPercent: 0,
@@ -245,7 +310,25 @@
   });
 
   /* ======================================================================
-     Parada 5: comunidad. Se fija la escena y el texto se "enciende" palabra por palabra.
+     Parada 6: cómo comprar. La línea se dibuja con el scroll y cada paso se enciende al alcanzarlo.
+     ====================================================================== */
+  if (line) {
+    gsap.fromTo('[data-line]', { scaleY: 0 }, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: line, start: 'top 65%', end: 'bottom 65%', scrub: 0.4 }
+    });
+    nums.forEach(function (num) {
+      ST.create({
+        trigger: num, start: 'center 65%',
+        onEnter: function () { num.parentNode.classList.add('is-lit'); },
+        onLeaveBack: function () { num.parentNode.classList.remove('is-lit'); }
+      });
+    });
+  }
+
+  /* ======================================================================
+     Parada 7: comunidad. Se fija la escena y el texto se "enciende" palabra por palabra.
      ====================================================================== */
   var manifesto = $('[data-reveal-words]');
   if (manifesto) {
@@ -263,7 +346,7 @@
   }
 
   /* ======================================================================
-     Parada 6: caja. La foto se abre como una puerta de mostrador.
+     Parada 9: caja. La foto se abre como una puerta de mostrador.
      ====================================================================== */
   gsap.fromTo('.caja__media',
     { clipPath: 'inset(14% 12% 14% 12% round 16px)' },
@@ -277,6 +360,15 @@
     ease: 'none',
     scrollTrigger: { trigger: '.caja__media', start: 'top bottom', end: 'bottom 60%', scrub: true }
   });
+
+  // El pin del mapa cae una sola vez sobre el local: marca dónde retirar el pedido.
+  var pin = $('[data-pin]');
+  if (pin) {
+    gsap.fromTo(pin, { autoAlpha: 0, y: -18, scale: 0.7 }, {
+      autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: '[data-mapa]', start: 'top 85%', once: true }
+    });
+  }
 
   // Recalcular posiciones cuando terminan de cargar las imágenes (evita saltos en recargas a mitad de página).
   window.addEventListener('load', function () { ST.refresh(); });

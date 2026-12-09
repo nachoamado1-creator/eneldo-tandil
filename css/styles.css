@@ -456,16 +456,6 @@ a { color: inherit; }
 }
 .granel__media img { width: 100%; height: 100%; object-fit: cover; }
 
-.pill-img {
-  display: inline-block;
-  width: 2.3em;
-  height: 0.95em;
-  border-radius: var(--radius-pill);
-  vertical-align: -0.08em;
-  background: var(--eneldo-marron) url("../assets/img/granel-pill.webp") center / cover no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(236, 232, 221, 0.18);
-}
-
 @media (min-width: 900px) {
   .granel__grid { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 6vw, 6rem); }
   .granel__media { aspect-ratio: 4 / 5; }
@@ -709,6 +699,175 @@ a { color: inherit; }
   .info { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
 
+/* ---------- Parada 4: la góndola ---------- */
+
+/* Base (sin JS o reduced motion): fila con scroll horizontal nativo y snap.
+   Con motion, main.js agrega .is-pinned: la sección queda fija y el scroll vertical mueve la fila. */
+.gondola { padding-block: var(--section-y); overflow: hidden; }
+.gondola__pin { display: flex; flex-direction: column; justify-content: center; gap: clamp(2rem, 4vw, 3rem); }
+.gondola__track {
+  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  display: flex;
+  gap: clamp(0.85rem, 1.6vw, 1.25rem);
+  margin: 0;
+  padding: 0.25rem var(--edge) 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: thin;
+  scrollbar-color: var(--eneldo-marron) transparent;
+}
+.gondola__track:focus-visible { outline: 3px solid var(--eneldo-lima); outline-offset: -3px; }
+.gondola.is-pinned { padding-block: 0; }
+.gondola.is-pinned .gondola__pin { min-height: 100svh; padding-block: 5.5rem 2rem; }
+/* Fijada, la fila entera tiene que entrar en el alto de la pantalla: la tarjeta se achica con el viewport. */
+.gondola.is-pinned .g-card { width: clamp(200px, min(74vw, 100svh - 36rem), 360px); }
+.gondola.is-pinned .g-card__media { aspect-ratio: 1 / 1; }
+@media (min-width: 900px) { .gondola.is-pinned .g-card { width: clamp(220px, min(24vw, 100svh - 36rem), 360px); } }
+.gondola.is-pinned .gondola__track { overflow: visible; scroll-snap-type: none; will-change: transform; }
+
+.g-card { flex: none; width: clamp(240px, 74vw, 340px); scroll-snap-align: start; }
+@media (min-width: 900px) { .g-card { width: clamp(280px, 24vw, 360px); } }
+.g-card a {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-out);
+}
+.g-card a:active { transform: scale(0.98); }
+.g-card a:focus-visible { outline: 3px solid var(--eneldo-lima); outline-offset: 3px; }
+.g-card__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--eneldo-marron); }
+.g-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.g-card__body { display: grid; gap: 0.35rem; padding: 1.1rem 1.2rem 1.25rem; }
+.g-card__name { font-family: var(--font-title); font-weight: 700; font-size: 1.25rem; color: var(--eneldo-crema-claro); }
+.g-card__note { font-size: 15px; line-height: 1.45; color: var(--eneldo-crema); }
+.g-card__go { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem; font-family: var(--font-title); font-weight: 600; font-size: 14px; color: var(--eneldo-lima); }
+.g-card__go .ph { transition: transform 0.25s var(--ease-out); }
+
+/* Indicador de avance horizontal: solo existe cuando la fila está fijada. */
+.gondola__foot { display: none; }
+.gondola.is-pinned .gondola__foot { display: block; }
+.gondola__progress { display: block; width: min(220px, 50vw); height: 2px; background: var(--line); overflow: hidden; }
+.gondola__progress span { display: block; height: 100%; background: var(--eneldo-lima); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- Parada 6: cómo comprar ---------- */
+
+.pasos { padding-block: var(--section-y); }
+.pasos__grid { display: grid; gap: 3rem; }
+.pasos__rail { position: relative; }
+.pasos__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2.5rem; }
+.paso { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.25rem; align-items: start; }
+.paso .body { margin-top: 0.4rem; }
+.paso__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--eneldo-lima);
+  color: var(--eneldo-cafe);
+  font-size: 1.25rem;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.paso__title { margin: 0.45rem 0 0; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: var(--eneldo-crema-claro); }
+.pasos__cta { margin-top: 2.75rem; }
+
+/* La línea solo aparece con JS: main.js la mide del primer al último paso. */
+.pasos__line { display: none; position: absolute; left: calc(1.375rem - 1px); width: 2px; background: var(--line); }
+.pasos__line span { display: block; height: 100%; background: var(--eneldo-lima); transform-origin: top; }
+.has-steps .pasos__line { display: block; }
+.motion .has-steps .paso:not(.is-lit) .paso__num { background: var(--surface); color: var(--eneldo-arena); box-shadow: inset 0 0 0 1px var(--line); transform: scale(0.92); }
+
+@media (min-width: 900px) {
+  .pasos__grid { grid-template-columns: 1fr 1.15fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .pasos__head { position: sticky; top: 8rem; }
+}
+
+/* ---------- Parada 8: preguntas ---------- */
+
+.faq { padding-block: var(--section-y); background: var(--surface-2); }
+.faq__grid { display: grid; gap: 2.5rem; }
+.faq__head .link-arrow { margin-top: 1.25rem; }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: var(--eneldo-crema-claro);
+  transition: color 0.2s ease;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 3px solid var(--eneldo-lima); outline-offset: 4px; border-radius: var(--radius-btn); }
+/* + y − dibujados con dos barras: la vertical gira y se esconde al abrir. */
+.faq__icon { position: relative; flex: none; width: 1rem; height: 1rem; }
+.faq__icon::before,
+.faq__icon::after { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: 100%; height: 2px; background: var(--eneldo-lima); transition: transform 0.2s var(--ease-out); }
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+.faq__answer { padding: 0 2.5rem 1.5rem 0; }
+.faq__answer p { margin: 0; max-width: 60ch; color: var(--eneldo-crema); }
+.motion .faq__item[open] .faq__answer { animation: faq-in 0.24s var(--ease-out); }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
+
+@media (min-width: 900px) {
+  .faq__grid { grid-template-columns: 1fr 1.4fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+}
+
+/* ---------- Mapa en la caja ---------- */
+
+.mapa { margin: 2.5rem 0 0; }
+.mapa__link {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.mapa__link:focus-visible { outline: 3px solid var(--eneldo-lima); outline-offset: 3px; }
+.mapa__link img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+/* El local está en el centro exacto de la imagen. */
+.mapa__pin { position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; display: grid; place-items: center; border-radius: var(--radius-pill); background: rgba(189, 192, 61, 0.2); }
+.mapa__pin span { width: 1.1rem; height: 1.1rem; border-radius: var(--radius-pill); background: var(--eneldo-lima); box-shadow: 0 0 0 3px var(--eneldo-cafe); }
+.mapa__label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-btn);
+  background: rgba(43, 34, 29, 0.9);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--eneldo-crema-claro);
+}
+.mapa__label .ph { color: var(--eneldo-lima); }
+.mapa__attr { margin-top: 0.5rem; font-size: 12px; color: var(--eneldo-arena); }
+.mapa__attr a { color: var(--eneldo-crema); }
+
 /* ---------- Footer ---------- */
 
 .footer {
@@ -717,6 +876,9 @@ a { color: inherit; }
 }
 .footer__grid { display: grid; gap: 1.25rem; }
 .footer__logo { width: 120px; height: auto; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.footer__links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: var(--eneldo-crema); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+.footer__links .ph { font-size: 1.2rem; color: var(--eneldo-lima); }
 .footer__claim {
   margin: 0;
   font-family: var(--font-title);
@@ -724,8 +886,6 @@ a { color: inherit; }
   font-size: 1.35rem;
   color: var(--eneldo-crema-claro);
 }
-.footer__credits { margin: 0; max-width: 70ch; font-size: 14px; color: var(--eneldo-arena); }
-.footer__credits a { color: var(--eneldo-crema); }
 
 /* Hover solo con puntero real: en touch el tap no deja estados "pegados". */
 @media (hover: hover) and (pointer: fine) {
@@ -737,7 +897,11 @@ a { color: inherit; }
   .link-arrow:hover .ph { transform: translate(2px, -2px); }
   .tile:hover { transform: translateY(-4px); filter: brightness(1.08); }
   .tile:hover .tile__go .ph { transform: translate(3px, -3px); }
-  .footer__credits a:hover { color: var(--eneldo-lima); }
+  .footer__links a:hover { color: var(--eneldo-lima); }
+  .g-card a:hover .g-card__media img { transform: scale(1.04); }
+  .g-card a:hover .g-card__go .ph { transform: translate(3px, -3px); }
+  .faq__item summary:hover { color: var(--eneldo-lima); }
+  .mapa__link:hover img { transform: scale(1.03); }
 }
 
 /* ---------- Reduced motion: todo estático ---------- */
