@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"></noscript>
   <link rel="preload" as="image" href="assets/img/vereda-800.webp" imagesrcset="assets/img/vereda-800.webp 800w, assets/img/vereda-1400.webp 1400w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script>
     /* Motion only when the visitor has not asked for reduced motion. main.js removes it if GSAP fails to load. */
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -40,12 +40,25 @@
     <a class="nav__logo" href="#vereda" aria-label="ENELDO Mercado Natural, volver al inicio">
       <img src="assets/brand/logo-blanco.webp" alt="ENELDO Mercado Natural" width="494" height="245">
     </a>
-    <p class="nav__stop" aria-live="polite"><span class="sr-only">Estás en: </span><span data-stop-label>La vereda</span></p>
+    <div class="nav__tour">
+      <button class="nav__stop" type="button" aria-expanded="false" aria-controls="recorrido">
+        <span class="sr-only">Estás en: </span><span class="nav__stop-name" data-stop-label aria-live="polite">La vereda</span><span class="nav__stop-num" aria-hidden="true"><span data-stop-num>1</span>/6</span>
+        <i class="ph ph-caret-down" aria-hidden="true"></i>
+      </button>
+    </div>
     <a class="btn btn--primary btn--sm" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">
       <i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>Pedí por WhatsApp</span>
     </a>
     <span class="nav__progress" aria-hidden="true"><span data-progress></span></span>
   </div>
+  <ol class="tour" id="recorrido" hidden>
+    <li><a href="#vereda" data-go="vereda"><span>1</span>La vereda</a></li>
+    <li><a href="#adentro" data-go="adentro"><span>2</span>Adentro</a></li>
+    <li><a href="#granel" data-go="granel"><span>3</span>El granel</a></li>
+    <li><a href="#rubros" data-go="rubros"><span>4</span>Los rubros</a></li>
+    <li><a href="#comunidad" data-go="comunidad"><span>5</span>La comunidad</a></li>
+    <li><a href="#caja" data-go="caja"><span>6</span>La caja</a></li>
+  </ol>
 </header>
 
 <main id="main">
@@ -58,11 +71,11 @@
           <img class="intro__img intro__img--vereda" src="assets/img/vereda-800.webp" srcset="assets/img/vereda-800.webp 800w, assets/img/vereda-1400.webp 1400w" sizes="100vw" width="1400" height="2100" alt="Fachada de un local ENELDO Mercado Natural, con el cartel de madera y la vidriera iluminada" fetchpriority="high">
         </div>
         <div class="scene__copy scene__copy--hero">
-          <h1 class="display">Tu <em class="hl-naranja">bienestar</em> empieza en lo que <em class="hl-lima">elegís</em>.</h1>
-          <p class="lead">Un mercado natural en el centro de Tandil. Pasá, recorré y llevate lo que te gusta.</p>
-          <div class="cta-row">
+          <h1 class="display hero-title"><span class="wd" style="--i:0">Tu</span> <em class="wd hl-naranja" style="--i:1">bienestar</em> <span class="wd" style="--i:2">empieza</span> <span class="wd" style="--i:3">en</span> <span class="wd" style="--i:4">lo</span> <span class="wd" style="--i:5">que</span> <em class="wd hl-lima" style="--i:6">elegís</em><span class="wd" style="--i:6">.</span></h1>
+          <p class="lead rise" style="--d:520ms">Un mercado natural en el centro de Tandil. Pasá, recorré y llevate lo que te gusta.</p>
+          <div class="cta-row rise" style="--d:640ms">
             <a class="btn btn--primary" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp</a>
-            <a class="btn btn--ghost" href="#adentro">Entrá al mercado</a>
+            <a class="btn btn--ghost" href="#adentro" data-go="adentro">Entrá al mercado<i class="ph ph-arrow-down btn__nudge" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -103,18 +116,18 @@
     <div class="wrap">
       <div class="rubros__head">
         <p class="stop-name">Los rubros</p>
-        <h2 class="h2">Más de <em class="hl-lima">5.000</em> productos seleccionados.</h2>
+        <h2 class="h2">Más de <em class="hl-lima" data-count="5000">5.000</em> productos seleccionados.</h2>
         <p class="body">Elegí un rubro y escribinos. Te contamos qué hay hoy en el mercado.</p>
       </div>
       <ul class="rubros__grid" role="list">
-        <li><a class="tile tile--oliva" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20comida%20vegana." target="_blank" rel="noopener"><i class="ph ph-plant" aria-hidden="true"></i><span class="tile__name">Comida vegana</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
-        <li><a class="tile tile--marron" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20frutos%20secos." target="_blank" rel="noopener"><i class="ph ph-acorn" aria-hidden="true"></i><span class="tile__name">Frutos secos</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
-        <li><a class="tile tile--lima" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20productos%20Sin%20TACC." target="_blank" rel="noopener"><i class="ph ph-grains-slash" aria-hidden="true"></i><span class="tile__name">Sin TACC</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
+        <li><a class="tile tile--oliva tile--wide" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20comida%20vegana." target="_blank" rel="noopener"><i class="ph ph-plant" aria-hidden="true"></i><span class="tile__name">Comida vegana</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
+        <li><a class="tile tile--marron tile--wide tile--photo" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20frutos%20secos." target="_blank" rel="noopener"><i class="ph ph-acorn" aria-hidden="true"></i><span class="tile__name">Frutos secos</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
+        <li><a class="tile tile--lima tile--tall" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20productos%20Sin%20TACC." target="_blank" rel="noopener"><i class="ph ph-grains-slash" aria-hidden="true"></i><span class="tile__name">Sin TACC</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
         <li><a class="tile tile--cafe" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20herborister%C3%ADa." target="_blank" rel="noopener"><i class="ph ph-leaf" aria-hidden="true"></i><span class="tile__name">Herboristería</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
         <li><a class="tile tile--cafe" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20productos%20org%C3%A1nicos." target="_blank" rel="noopener"><i class="ph ph-carrot" aria-hidden="true"></i><span class="tile__name">Orgánicos</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
         <li><a class="tile tile--madera" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20especias%20y%20semillas." target="_blank" rel="noopener"><i class="ph ph-pepper" aria-hidden="true"></i><span class="tile__name">Especias y semillas</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
         <li><a class="tile tile--marron" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20suplementos%20dietarios." target="_blank" rel="noopener"><i class="ph ph-pill" aria-hidden="true"></i><span class="tile__name">Suplementos dietarios</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
-        <li><a class="tile tile--oliva" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20cosm%C3%A9tica%20natural." target="_blank" rel="noopener"><i class="ph ph-flower-lotus" aria-hidden="true"></i><span class="tile__name">Cosmética natural</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
+        <li><a class="tile tile--oliva tile--wide" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20consultar%20por%20cosm%C3%A9tica%20natural." target="_blank" rel="noopener"><i class="ph ph-flower-lotus" aria-hidden="true"></i><span class="tile__name">Cosmética natural</span><span class="tile__go">Consultar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a></li>
       </ul>
     </div>
   </section>
@@ -153,9 +166,25 @@
       </figure>
       <div class="caja__copy">
         <p class="stop-name">La caja</p>
-        <h2 class="display display--sm">Hacé tu <em class="hl-naranja">pedido</em> por WhatsApp.</h2>
-        <p class="body">Escribinos qué necesitás y lo coordinamos por ahí, sin vueltas.</p>
-        <a class="btn btn--primary btn--lg" href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp</a>
+        <h2 class="display">Hacé tu <em class="hl-naranja">pedido</em> por WhatsApp.</h2>
+        <p class="body">Marcá lo que buscás y te armamos el mensaje. Lo coordinamos por ahí, sin vueltas.</p>
+
+        <fieldset class="pedido" data-pedido>
+          <legend class="pedido__legend">¿Qué estás buscando?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="granel"><span>Granel</span></label>
+            <label class="chip"><input type="checkbox" value="comida vegana"><span>Vegano</span></label>
+            <label class="chip"><input type="checkbox" value="productos Sin TACC"><span>Sin TACC</span></label>
+            <label class="chip"><input type="checkbox" value="frutos secos"><span>Frutos secos</span></label>
+            <label class="chip"><input type="checkbox" value="herboristería"><span>Herboristería</span></label>
+            <label class="chip"><input type="checkbox" value="orgánicos"><span>Orgánicos</span></label>
+            <label class="chip"><input type="checkbox" value="suplementos dietarios"><span>Suplementos</span></label>
+            <label class="chip"><input type="checkbox" value="cosmética natural"><span>Cosmética</span></label>
+          </div>
+          <p class="pedido__preview" aria-live="polite"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span data-preview>¡Hola Eneldo! Quiero hacer un pedido.</span></p>
+        </fieldset>
+
+        <a class="btn btn--primary btn--lg btn--wa" data-wa-build href="https://wa.me/5492494515051?text=%C2%A1Hola%20Eneldo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedí por WhatsApp<i class="ph ph-arrow-right btn__nudge" aria-hidden="true"></i></a>
 
         <dl class="info">
           <div class="info__row">
@@ -194,6 +223,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -11,16 +11,66 @@
   var ST = window.ScrollTrigger;
   var label = document.querySelector('[data-stop-label]');
   var progressBar = document.querySelector('[data-progress]');
+  var stopNum = document.querySelector('[data-stop-num]');
+  var STOPS = ['La vereda', 'Adentro', 'El granel', 'Los rubros', 'La comunidad', 'La caja'];
   var currentStop = '';
 
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  var tourLinks = $$('.tour a');
   function setStop(name) {
     if (!label || !name || name === currentStop) return;
     currentStop = name;
     label.textContent = name;
+    var i = STOPS.indexOf(name);
+    if (stopNum) stopNum.textContent = String(i + 1);
+    tourLinks.forEach(function (a, j) {
+      if (j === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+  }
+  setStop('La vereda');
+
+  /* ---------- Menú del recorrido (funciona con o sin GSAP) ---------- */
+  var tourBtn = $('.nav__stop');
+  var tour = $('#recorrido');
+  function setTour(open) {
+    if (!tourBtn || !tour) return;
+    tourBtn.setAttribute('aria-expanded', String(open));
+    tour.hidden = !open;
+  }
+  if (tourBtn && tour) {
+    tourBtn.addEventListener('click', function () { setTour(tour.hidden); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !tour.hidden) { setTour(false); tourBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!tour.hidden && !e.target.closest('.nav__tour, .tour')) setTour(false);
+    });
+    tour.addEventListener('click', function (e) { if (e.target.closest('a')) setTour(false); });
   }
 
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  /* ---------- Armá tu pedido: los chips escriben el mensaje de WhatsApp ---------- */
+  var pedido = $('[data-pedido]');
+  var waBtn = $('[data-wa-build]');
+  if (pedido && waBtn) {
+    var preview = $('[data-preview]', pedido);
+    var previewBox = preview.parentNode;
+    var WA = 'https://wa.me/5492494515051?text=';
+    pedido.addEventListener('change', function () {
+      var picks = $$('input:checked', pedido).map(function (i) { return i.value; });
+      var msg = '¡Hola Eneldo! Quiero hacer un pedido.';
+      if (picks.length) {
+        var list = picks.length > 1 ? picks.slice(0, -1).join(', ') + ' y ' + picks[picks.length - 1] : picks[0];
+        msg += ' Me interesa: ' + list + '.';
+      }
+      preview.textContent = msg;
+      waBtn.href = WA + encodeURIComponent(msg);
+      previewBox.classList.remove('is-updated');
+      void previewBox.offsetWidth; // reinicia la animación corta del globo
+      previewBox.classList.add('is-updated');
+    });
+  }
 
   /* ---------- Sin GSAP: layout estático + nombre de parada con IO ---------- */
   if (!gsap || !ST) {
@@ -39,6 +89,20 @@
   ST.config({ ignoreMobileResize: true }); // la barra de URL del celular no recalcula ni produce saltos
 
   var hasMotion = root.classList.contains('motion');
+
+  /* ---------- Scroll suave con inercia: solo mouse/trackpad (en touch el scroll nativo ya es fluido) ---------- */
+  var lenis = null;
+  if (hasMotion && window.Lenis && window.matchMedia('(pointer: fine)').matches) {
+    lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
+    lenis.on('scroll', ST.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  function scrollToY(y) {
+    if (lenis) lenis.scrollTo(y, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    else window.scrollTo({ top: y, behavior: hasMotion ? 'smooth' : 'auto' });
+  }
 
   /* ---------- Barra de progreso del recorrido ---------- */
   if (progressBar) {
@@ -120,12 +184,18 @@
     .fromTo(aCopy, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power2.out' }, 0.66)
     .to({}, { duration: 0.18 }); // pausa: dejar leer "Adentro" antes de seguir
 
-  // "Entrá al mercado": el ancla está dentro del escenario fijo, así que scrolleamos al tramo correcto.
-  $$('a[href="#adentro"]').forEach(function (a) {
+  // Saltos del recorrido: "vereda" y "adentro" viven dentro del escenario fijo, así que vamos al tramo correcto.
+  function stopY(id) {
+    var st = introTl.scrollTrigger;
+    if (id === 'vereda') return 0;
+    if (id === 'adentro') return st.start + (st.end - st.start) * 0.86;
+    var el = document.getElementById(id);
+    return el ? el.getBoundingClientRect().top + window.pageYOffset - 70 : 0;
+  }
+  $$('[data-go]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var st = introTl.scrollTrigger;
-      window.scrollTo({ top: st.start + (st.end - st.start) * 0.86, behavior: 'smooth' });
+      scrollToY(stopY(a.getAttribute('data-go')));
     });
   });
 
@@ -150,6 +220,23 @@
     ease: 'none',
     scrollTrigger: { trigger: '.rubros__band', start: 'top bottom', end: 'bottom top', scrub: true }
   });
+  // El número clave cuenta hasta 5.000 una sola vez, cuando entra en pantalla.
+  var counter = $('[data-count]');
+  if (counter) {
+    var target = +counter.getAttribute('data-count');
+    var fmt = new Intl.NumberFormat('es-AR');
+    var n = { v: 0 };
+    counter.textContent = '0';
+    ST.create({
+      trigger: counter, start: 'top 85%', once: true,
+      onEnter: function () {
+        gsap.fromTo(n, { v: 0 }, { v: target, duration: 1.6, ease: 'power3.out', onUpdate: function () {
+          counter.textContent = fmt.format(Math.round(n.v / 10) * 10);
+        } });
+      }
+    });
+  }
+
   gsap.set('.tile', { autoAlpha: 0, y: 36 });
   ST.batch('.tile', {
     start: 'top 92%',
